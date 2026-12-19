@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-use std log
+use std/log
 use wikidata-auto-series-lib *
 
 # Get the cover art image id for a given MusicBrainz release ID in the format required for Wikidata property P14071.

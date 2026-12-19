@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-use std log
+use std/log
 use wikidata-auto-series-lib *
 
 # Add file checksums and data sizes to the provided Wikidata item for the provided files.

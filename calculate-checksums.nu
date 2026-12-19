@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-use std log
+use std/log
 use wikidata-auto-series-lib *
 
 # Add file checksums and data sizes to the provided edition data file.
@@ -36,7 +36,7 @@ def main [
       log error $"File (ansi yellow)($file)(ansi reset) does not exist!"
       exit 1
     }
-    let file_type = $file | path parse | get extension | str downcase
+    let file_type = $file | path parse | get extension | str lowercase
     if ($file_type not-in ["cbz" "epub" "m4b" "mp3" "pdf" "zip"]) {
       log error $"File (ansi yellow)($file)(ansi reset) has unsupported file type (ansi yellow)($file_type)(ansi reset)!"
       exit 1

@@ -1,6 +1,6 @@
 # Tests for the file format functions in wikidata-auto-series-lib
 
-use std assert
+use std/assert
 
 use ../wikidata-auto-series-lib *
 

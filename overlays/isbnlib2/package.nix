@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonAtLeast,
 
   # build-system
   setuptools,
@@ -17,9 +16,6 @@ buildPythonPackage rec {
   version = "3.11.26";
   pyproject = true;
 
-  # Several tests fail and suggest that the package is incompatible with python >= 3.14
-  disabled = pythonAtLeast "3.14";
-
   src = fetchFromGitHub {
     owner = "hans-fritz-pommes";
     repo = "isbnlib";
@@ -33,10 +29,6 @@ buildPythonPackage rec {
   '';
 
   build-system = [ setuptools ];
-
-  dependencies = [
-    setuptools # needed for 'pkg_resources'
-  ];
 
   nativeCheckInputs = [
     pytestCheckHook

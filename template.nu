@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-use std log
+use std/log
 use wikidata-auto-series-lib *
 
 # todo Remove hash item in references.

@@ -2,7 +2,7 @@
 
 # Populate work and edition data files with IDs from BookBrainz and Open Library.
 
-use std log
+use std/log
 use wikidata-auto-series-lib *
 
 # Loop over each item of the items key in a data file and use BookBrainz and Open Library IDs to fetch missing identifiers.

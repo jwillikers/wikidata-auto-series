@@ -1,4 +1,4 @@
-use std log
+use std/log
 
 export const wikidata_auto_series_version = "0.0.1"
 
@@ -386,7 +386,7 @@ export def bookbrainz_parse_identifiers []: [record -> record, nothing -> nothin
 # Parse the publication date from a BookBrainz edition API response.
 #
 # Returned in "yyyy-mm-dd" format.
-export def bookbrainz_parse_edition_publication_date []: [record -> string, record -> nothing, nothing -> nothing] {
+export def bookbrainz_parse_edition_publication_date []: [record -> oneof<string, nothing>, nothing -> oneof<string, nothing>] {
   let body = $in
   let publication_date = $body | get --optional releaseEventDate
   if ($publication_date | is-empty) {
@@ -692,14 +692,14 @@ export def list_file_extensions_for_file []: [path -> list<string>] {
   }
   let components = $file | path parse
   # ^file --brief --mime-type $file
-  if ($components.extension | str downcase) in ["cbz", "zip"] {
-    [($components.extension | str downcase)] | append (
+  if ($components.extension | str lowercase) in ["cbz", "zip"] {
+    [($components.extension | str lowercase)] | append (
       $file
       | list_files_in_archive
       | path parse
       | get extension
       | where ($it | is-not-empty)
-      | str downcase
+      | str lowercase
       | each {|extension|
         if $extension == "jpeg" {
           "jpg"
@@ -710,7 +710,7 @@ export def list_file_extensions_for_file []: [path -> list<string>] {
       | uniq
     )
   } else {
-    [($components.extension | str downcase)]
+    [($components.extension | str lowercase)]
   }
 }
 

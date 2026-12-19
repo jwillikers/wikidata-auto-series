@@ -24,6 +24,10 @@ python3Packages.buildPythonApplication rec {
       --replace-fail 'isbnlib>=3.10.9,<3.11.0' 'isbnlib>=3.11.0'
     substituteInPlace setup.py \
       --replace-fail "install_requires=['isbnlib>=3.10.9,<3.11.0']," "install_requires=['isbnlib>=3.11.0'],"
+    # pkg_resources was removed from setuptools
+    substituteInPlace isbntools/contrib/modules/report/_audit.py \
+      --replace-fail 'from pkg_resources import iter_entry_points' 'from importlib.metadata import entry_points' \
+      --replace-fail "iter_entry_points(group='console_scripts')" "entry_points(group='console_scripts')"
   '';
 
   build-system = with python3Packages; [ setuptools ];

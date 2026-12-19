@@ -5,7 +5,7 @@
 # user: 8 edits per minute.
 # autoconfirmed user (4+ days old account): 90 edits per minute.
 
-use std log
+use std/log
 
 use wikidata-auto-series-lib *
 
